@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeetHub - Module Nhân Viên</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 text-gray-800 flex h-screen overflow-hidden">
+    <aside class="w-64 bg-[#1e2235] text-gray-400 flex flex-col justify-between p-4 flex-shrink-0 h-full">
+        <div>
+            <div class="flex items-center space-x-3 px-2 py-3 mb-6">
+                <div class="bg-indigo-600 text-white p-2.5 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-600/20">
+                    <i class="fa-solid fa-users text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-white font-bold text-lg leading-tight">MeetHub</h1>
+                    <p class="text-xs text-gray-500">Khu vực Nhân viên</p>
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <p class="text-[10px] font-bold tracking-wider text-gray-500 uppercase px-3 mb-2">Chức năng chính</p>
+                <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-indigo-950/50 text-indigo-400 border-l-4 border-indigo-500 text-sm font-medium">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-user-group w-5"></i>
+                        <span>Quản lý cuộc họp</span>
+                    </div>
+                    <span id="sidebar-count" class="bg-indigo-600 text-white text-[10px] px-1.5 py-0.5 rounded-full">2</span>
+                </a>
+                <button onclick="openModal()" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg hover:bg-gray-800 hover:text-white transition text-sm text-left">
+                    <i class="fa-regular fa-calendar-plus w-5 text-indigo-400"></i>
+                    <span>Tạo cuộc họp mới</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-800 pt-4">
+            <div class="flex items-center space-x-3 px-2 py-1">
+                <div id="avatarBadge" class="w-9 h-9 bg-indigo-600 text-white rounded-full flex items-center justify-center font-semibold text-sm ring-2 ring-indigo-500/20">MQ</div>
+                <div class="truncate">
+                    <p id="currentUserName" class="text-white text-sm font-medium truncate">Huỳnh Minh Quân</p>
+                    <p class="text-[10px] text-gray-500 truncate">Nhân viên nhân sự</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-y-auto h-full">
+        <header class="bg-white px-8 py-4 flex items-center justify-between border-b border-gray-100 flex-shrink-0">
+            <div>
+                <p class="text-xs text-gray-400 flex items-center gap-1">Chào buổi sáng, <span id="headerGreeting">Quân</span> 👋</p>
+                <h2 class="text-xl font-bold text-gray-800 mt-0.5">Hệ thống cuộc họp của tôi</h2>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="bg-gray-100 text-gray-600 text-xs px-3 py-2 rounded-xl font-medium flex items-center gap-2">
+                    <i class="fa-regular fa-calendar text-indigo-500"></i> Thứ Sáu, 10 tháng 7, 2026
+                </div>
+                <button onclick="openModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-medium flex items-center space-x-2 shadow-md shadow-indigo-600/10 transition">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                    <span>Tạo cuộc họp mới</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="p-8 space-y-6 flex-1 bg-gray-50/50">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-indigo-50 text-indigo-500 rounded-xl"><i class="fa-regular fa-calendar text-xl"></i></div>
+                    <div>
+                        <span id="stat-total" class="text-2xl font-bold text-gray-800">2</span>
+                        <p class="text-xs text-gray-500 font-medium">Cuộc họp đã đăng ký</p>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-emerald-50 text-emerald-500 rounded-xl"><i class="fa-regular fa-circle-check text-xl"></i></div>
+                    <div>
+                        <span id="stat-ongoing" class="text-2xl font-bold text-gray-800">1</span>
+                        <p class="text-xs text-gray-500 font-medium">Đang diễn ra</p>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex items-center space-x-4">
+                    <div class="p-3 bg-blue-50 text-blue-500 rounded-xl"><i class="fa-regular fa-clock text-xl"></i></div>
+                    <div>
+                        <span id="stat-confirmed" class="text-2xl font-bold text-gray-800">1</span>
+                        <p class="text-xs text-gray-500 font-medium">Đã xác nhận sắp tới</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-gray-800 text-base">Quản lý danh sách</h3>
+                        <span id="meeting-count" class="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-md font-medium">2 cuộc</span>
+                    </div>
+
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400 text-xs"></i>
+                        <input type="text" id="search-input" aria-label="Tìm kiếm cuộc họp" placeholder="Tìm tên cuộc họp..." class="w-full bg-gray-50 border border-gray-200 pl-9 pr-4 py-2 rounded-xl text-xs focus:outline-none focus:border-indigo-500 transition">
+                    </div>
+
+                    <div id="filter-tabs" class="flex space-x-1.5 border-b border-gray-100 pb-2 overflow-x-auto whitespace-nowrap scrollbar-none">
+                        <button data-filter="all" class="tab-btn bg-indigo-600 text-white text-[11px] px-3 py-1.5 rounded-full font-medium shadow-sm transition">Tất cả</button>
+                        <button data-filter="ongoing" class="tab-btn text-gray-500 hover:bg-gray-100 text-[11px] px-3 py-1.5 rounded-full font-medium transition">Đang họp</button>
+                        <button data-filter="confirmed" class="tab-btn text-gray-500 hover:bg-gray-100 text-[11px] px-3 py-1.5 rounded-full font-medium transition">Đã xác nhận</button>
+                        <button data-filter="pending" class="tab-btn text-gray-500 hover:bg-gray-100 text-[11px] px-3 py-1.5 rounded-full font-medium transition">Chờ duyệt</button>
+                    </div>
+
+                    <div class="space-y-3">
+                        <p class="text-[10px] font-bold text-gray-400 tracking-wider uppercase">Lịch trình</p>
+                        <div id="meeting-list" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-6">
+                    <div class="flex items-start justify-between border-b border-gray-50 pb-4">
+                        <div class="space-y-2">
+                            <h2 id="detail-title" class="text-xl font-bold text-gray-900 leading-snug">Chọn cuộc họp</h2>
+                            <p id="detail-desc" class="text-xs text-gray-500 leading-relaxed max-w-xl">Vui lòng chọn cuộc họp bên danh sách trái để quản lý thông tin chi tiết.</p>
+                        </div>
+                        <div class="flex flex-col items-end gap-2">
+                            <span id="detail-status" class="hidden text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1"></span>
+                            <button id="btn-excel" class="hidden text-xs border border-gray-200 text-gray-600 px-2.5 py-1.5 rounded-lg hover:bg-gray-50 transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-excel text-emerald-600"></i> Xuất Excel
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="detail-info-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3 bg-gray-50/50 rounded-xl border border-gray-100/70 space-y-1">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide flex items-center gap-1.5"><i class="fa-regular fa-calendar-check text-indigo-500"></i> Ngày họp</p>
+                            <p id="info-date" class="text-xs font-semibold text-gray-800">-</p>
+                        </div>
+                        <div class="p-3 bg-gray-50/50 rounded-xl border border-gray-100/70 space-y-1">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide flex items-center gap-1.5"><i class="fa-regular fa-clock text-indigo-500"></i> Thời gian</p>
+                            <p id="info-time" class="text-xs font-semibold text-gray-800">-</p>
+                        </div>
+                        <div class="p-3 bg-gray-50/50 rounded-xl border border-gray-100/70 space-y-1">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide flex items-center gap-1.5"><i class="fa-solid fa-door-open text-indigo-500"></i> Phòng họp</p>
+                            <p id="info-room" class="text-xs font-semibold text-gray-800">-</p>
+                        </div>
+                        <div class="p-3 bg-gray-50/50 rounded-xl border border-gray-100/70 space-y-1">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide flex items-center gap-1.5"><i class="fa-regular fa-user text-indigo-500"></i> Người đăng ký chủ trì</p>
+                            <p id="info-host" class="text-xs font-semibold text-indigo-600">-</p>
+                        </div>
+                    </div>
+
+                    <div id="detail-members-section" class="hidden space-y-3">
+                        <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wide flex items-center justify-between">
+                            <span>Thành viên tham dự cuộc họp</span>
+                        </h4>
+                        <div id="detail-members" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="createModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+            <div class="flex items-center justify-between border-b pb-3">
+                <h3 class="font-bold text-gray-800 text-lg">Đặt lịch họp mới</h3>
+                <button onclick="closeModal()" title="Đóng modal" aria-label="Đóng modal" class="text-gray-400 hover:text-gray-600 text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="meetingForm" onsubmit="handleCreateMeeting(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Tên cuộc họp</label>
+                    <input type="text" id="form-title" required placeholder="Nhập tiêu đề cuộc họp..." class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 rounded-xl text-xs focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Mô tả ngắn</label>
+                    <textarea id="form-desc" required rows="2" placeholder="Nội dung, mục đích cuộc họp..." class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 rounded-xl text-xs focus:outline-none focus:border-indigo-500"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Thời gian</label>
+                        <input type="text" id="form-time" required placeholder="09:00 - 10:00" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 rounded-xl text-xs focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Phòng họp</label>
+                        <select id="form-room" title="Chọn phòng họp" aria-label="Chọn phòng họp" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 rounded-xl text-xs focus:outline-none focus:border-indigo-500">
+                            <option value="Phòng họp A - Tầng 12">Phòng họp A</option>
+                            <option value="Phòng họp B - Tầng 5">Phòng họp B</option>
+                            <option value="Phòng trực tuyến Zoom">Họp Online (Zoom)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Trạng thái đăng ký</label>
+                    <select id="form-status" title="Chọn trạng thái đăng ký" aria-label="Chọn trạng thái đăng ký" class="w-full bg-gray-50 border border-gray-200 px-3.5 py-2 rounded-xl text-xs focus:outline-none focus:border-indigo-500">
+                        <option value="pending">Gửi yêu cầu chờ duyệt</option>
+                        <option value="confirmed">Đã xác nhận tự động</option>
+                    </select>
+                </div>
+                <div class="flex items-center space-x-2 pt-2">
+                    <button type="button" onclick="closeModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 rounded-xl text-xs transition">Hủy bỏ</button>
+                    <button type="submit" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 rounded-xl text-xs transition">Xác nhận tạo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
